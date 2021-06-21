@@ -3,7 +3,7 @@
 _Copyright &copy; 2020-2021  Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
 _All rights reserved._
 
-# Running CAN and CAN FD on a Mac&reg;
+# Running CAN and CAN FD on Mac&reg;
 
 The Swedish company Kvaser AB supplies advanced CAN solutions to engineers designing and deploying systems for manifold areas of applications.
 They offer a wide range of CAN hardware and CAN software, mainly for applications under Windows but also under Linux.
