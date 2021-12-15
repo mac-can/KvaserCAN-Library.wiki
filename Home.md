@@ -61,7 +61,7 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | - Dynamic library | :heavy_check_mark: | :heavy_check_mark: | `libUVCANKVL.dylib`, `libKvaserCAN.dylib` |
 | - Static library  | :heavy_check_mark: | :heavy_check_mark: | `libUVCANKVL.a`, `libKvaserCAN.a` |
 | - Source code     | :heavy_check_mark: | :heavy_check_mark: | BDS-2-Clause or GPL-3.0-or-later |
-| - Apple silicon   | :grey_question: | :grey_question: | _not tested_ |
+| - Apple silicon   | :heavy_check_mark: | :heavy_check_mark: | and Intel architecture |
 | - Swift wrapper   | :heavy_check_mark: | :heavy_check_mark: | Swift 5.4 (including SPM) |
 | - Python wrapper  | :heavy_check_mark: | :heavy_check_mark: | Python 2.7 and 3.8 |
 | - Windows wrapper | :heavy_check_mark: | :heavy_check_mark: | [CAN API V3 Wrapper Library](/wrapper/windows/KvaserCAN/) |
@@ -102,5 +102,3 @@ _If you connect your CAN device to a real CAN network when using this library, y
 
 E-Mail: mailto://info@mac.can.com \
 Internet: https://www.mac-can.com
-
-##### *Enjoy!*
