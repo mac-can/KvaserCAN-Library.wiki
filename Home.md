@@ -107,7 +107,7 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | CANPROP_SET_FLT_11BIT_MASK      | int32_t   | (n/a)  | Set value for acceptance filter mask of 11-bit identifier |
 | CANPROP_SET_FLT_29BIT_CODE      | int32_t   | (n/a)  | Set value for acceptance filter code of 29-bit identifier |
 | CANPROP_SET_FLT_29BIT_MASK      | int32_t   | (n/a)  | Set value for acceptance filter mask of 29-bit identifier |
-| CANPROP_SET_FIRST_CHANNEL       | int32_t   | v0.2.2 | Set index to the first entry in the interface list |
+| CANPROP_SET_FIRST_CHANNEL       | `NULL`    | v0.2.2 | Set index to the first entry in the interface list |
 | CANPROP_SET_NEXT_CHANNEL        | `NULL`    | v0.2.2 | Set index to the next entry in the interface list |
 | CANPROP_GET_CHANNEL_NO          | int32_t   | v0.2.2 | Get channel no. at actual index in the interface list |
 | CANPROP_GET_CHANNEL_NAME        | char[256] | v0.2.2 | Get channel name at actual index in the interface list |
