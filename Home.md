@@ -23,16 +23,16 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 
 |         Feature          |   Leaf<br/>Light   |    Leaf<br/>Pro    | Remarks |
 | ------------------------ |:------------------:|:------------------:| ------- |
-| CAN 2.0                  | :heavy_check_mark: | :heavy_check_mark: |  Classical CAN |
-| CAN FD                   | :x: | :x: |  Flexible Data-rate CAN |
+| CAN 2.0                  | :heavy_check_mark: | :heavy_check_mark: | Classical CAN |
+| CAN FD                   | :x:                | :heavy_check_mark: | Flexible Data-rate CAN |
 | Bit-rate, CAN 2.0        | :heavy_check_mark: | :heavy_check_mark: | high speed: up to 1 Mbps |
-| Bit-rate, CAN FD         | :x: | :x: | nominal: up to 1 Mbps <br/> data phase: up to 8 Mbps |
+| Bit-rate, CAN FD         | :x:                | :heavy_check_mark: | nominal: up to 1 Mbps <br/> data phase: up to 8 Mbps |
 | 11-bit identifier (STD)  | :heavy_check_mark: | :heavy_check_mark: | CAN 2.0 and CAN FD |
 | 29-bit identifier (XTD)  | :heavy_check_mark: | :heavy_check_mark: | CAN 2.0 and CAN FD |
 | Remote frames (RTR)      | :heavy_check_mark: | :heavy_check_mark: | CAN 2.0 only |
 | Error frames (ERR)       | :heavy_check_mark: | :heavy_check_mark: | CAN 2.0 and CAN FD |
-| Error indicator (ESI)    | :x: | :x: | CAN FD only |
-| Bit-rate switching (BRS) | :x: | :x: | CAN FD only |
+| Error indicator (ESI)    | :x: | :heavy_check_mark: | CAN FD only |
+| Bit-rate switching (BRS) | :x: | :heavy_check_mark: | CAN FD only |
 | Silent operation (MON)   | :x: | :heavy_check_mark: | CAN 2.0 and CAN FD |
 | Identifier filtering     | :x: | :x: | CAN 2.0 and CAN FD |
 | Operation modes: | | | |
@@ -42,8 +42,8 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | - Extended frames disable/enable (NXTD)    | :heavy_check_mark: | :heavy_check_mark: | enabled by default |
 | - Shared access enable/disable (SHRD)      | :x: | :x: | _not supported_ |
 | - Non-ISO CAN FD enable/disable (NISO)     | :x: | :x: | _not supported_ |
-| - Bit-rate switching enable/disable (BRSE) | :x: | :x: | disabled by default |
-| - CAN FD operation enable/disable (FDOE)   | :x: | :x: | disabled by default |
+| - Bit-rate switching enable/disable (BRSE) | :x: | :heavy_check_mark: | disabled by default |
+| - CAN FD operation enable/disable (FDOE)   | :x: | :heavy_check_mark: | disabled by default |
 | Bit-rate settings: | | | |
 | - Pre-defined bit-timing indexes | :heavy_check_mark: | :heavy_check_mark: | acc. CiA CANopen specification |
 | - BTR register values            | :heavy_check_mark: | :heavy_check_mark: | register fields:<br/>- `freq` (clock frequency in [Hz])<br/>- `brp` (bit-rate prescaler)<br/>- `tseg1` (time segment 1)<br/>- `tseg2` (time segment 2)<br/>- `sjw` (synchronization jump width)<br/>- `sam` (number of samples) |
@@ -62,7 +62,7 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | - Static library  | :heavy_check_mark: | :heavy_check_mark: | `libUVCANKVL.a`, `libKvaserCAN.a` |
 | - Source code     | :heavy_check_mark: | :heavy_check_mark: | BDS-2-Clause or GPL-3.0-or-later |
 | - Apple silicon   | :heavy_check_mark: | :heavy_check_mark: | and Intel architecture |
-| - Swift wrapper   | :heavy_check_mark: | :heavy_check_mark: | Swift 5.4 (including SPM) |
+| - Swift wrapper   | :heavy_check_mark: | :heavy_check_mark: | Swift 5.5 (including SPM) |
 | - Python wrapper  | :heavy_check_mark: | :heavy_check_mark: | Python 2.7 and 3.8 |
 | - Windows wrapper | :heavy_check_mark: | :heavy_check_mark: | [CAN API V3 Wrapper Library](/wrapper/windows/KvaserCAN/) |
 | - Utilities       | :heavy_check_mark: | :heavy_check_mark: | CLI utilities `can_moni` and `can_test`|
@@ -79,7 +79,7 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | CANPROP_GET_LIBRARY_ID          | int32_t   | v0.1   | Library id of the library |
 | CANPROP_GET_LIBRARY_VENDOR      | char[256] | v0.1   | Vendor name of the library |
 | CANPROP_GET_LIBRARY_DLLNAME     | char[256] | v0.1   | File name of the library DLL |
-| CANPROP_GET_DEVICE_CHANNEL      | int32_t   | v0.1   | Device type of the CAN interface |
+| CANPROP_GET_DEVICE_TYPE         | int32_t   | v0.2   | Device type of the CAN interface |
 | CANPROP_GET_DEVICE_NAME         | char[256] | v0.1   | Device name of the CAN interface |
 | CANPROP_GET_DEVICE_VENDOR       | char[256] | v0.1   | Vendor name of the CAN interface |
 | CANPROP_GET_DEVICE_DLLNAME      | char[256] | v0.2   | File name of the CAN interface DLL |
@@ -90,15 +90,14 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | CANPROP_GET_SPEED             | can_speed_t | v0.1   | Active bus speed of the CAN controller |
 | CANPROP_GET_STATUS              | uint8_t   | v0.1   | Current status register of the CAN controller |
 | CANPROP_GET_BUSLOAD             | uint8_t   | v0.1   | Current bus load of the CAN controller(in [1/100]) |
-| CANPROP_GET_NUM_CHANNELS        | uint8_t   | (n/a)  | Numbers of CAN channels on the CAN interface |
-| CANPROP_GET_CAN_CHANNEL         | uint8_t   | (n/a)  | Active CAN channel on the CAN interface |
-| CANPROP_GET_CAN_CLOCKS        | int32_t[64] | (n/a)  | Supported CAN clocks (in [Hz]) |
+| CANPROP_GET_NUM_CHANNELS        | uint8_t   | v0.2   | Numbers of CAN channels on the CAN interface |
+| CANPROP_GET_CAN_CHANNEL         | uint8_t   | v0.2   | Active CAN channel on the CAN interface |
 | CANPROP_GET_TX_COUNTER          | uint64_t  | v0.1   | Total number of sent messages |
 | CANPROP_GET_RX_COUNTER          | uint64_t  | v0.1   | Total number of received messages |
 | CANPROP_GET_ERR_COUNTER         | uint64_t  | v0.1   | Total number of received error frames |
-| CANPROP_GET_RCV_QUEUE_SIZE      | uint32_t  | (n/a)  | Maximum number of message the receive queue can hold |
-| CANPROP_GET_RCV_QUEUE_HIGH      | uint32_t  | (n/a)  | Maximum number of message the receive queue has hold |
-| CANPROP_GET_RCV_QUEUE_OVFL      | uint64_t  | (n/a)  | Overflow counter of the receive queue |
+| CANPROP_GET_RCV_QUEUE_SIZE      | uint32_t  | v0.2   | Maximum number of message the receive queue can hold |
+| CANPROP_GET_RCV_QUEUE_HIGH      | uint32_t  | v0.2   | Maximum number of message the receive queue has hold |
+| CANPROP_GET_RCV_QUEUE_OVFL      | uint64_t  | v0.2   | Overflow counter of the receive queue |
 | CANPROP_GET_FLT_11BIT_CODE      | int32_t   | (n/a)  | Acceptance filter code of 11-bit identifier |
 | CANPROP_GET_FLT_11BIT_MASK      | int32_t   | (n/a)  | Acceptance filter mask of 11-bit identifier |
 | CANPROP_GET_FLT_29BIT_CODE      | int32_t   | (n/a)  | Acceptance filter code of 29-bit identifier |
@@ -122,8 +121,6 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 Only the following devices from Kvaser AB are supported:
 - Kvaser Leaf Light v2 (EAN: 73-30130-00685-0)
 - Kvaser Leaf Pro HS v2 (EAN: 73-30130-00843-4)
-
-Note: _**Leaf Pro HS v2** devices can currently only be operated in **CAN 2.0 mode**!_
 
 For technical specifications, prices and delivery terms see [Kvaser´s website](https://www.kvaser.com/products-services/our-products/#/?pc_int=usb).
 
