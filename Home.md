@@ -33,7 +33,7 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | Error frames (ERR)       | :heavy_check_mark:* | :heavy_check_mark:* | CAN 2.0 and CAN FD |
 | Error indicator (ESI)    | :x:                    | :heavy_check_mark:* | CAN FD only |
 | Bit-rate switching (BRS) | :x:                    | :heavy_check_mark:* | CAN FD only |
-| Silent operation (MON)   | :heavy_check_mark:* | :heavy_check_mark:[* | CAN 2.0 and CAN FD |
+| Silent operation (MON)   | :heavy_check_mark:* | :heavy_check_mark:* | CAN 2.0 and CAN FD |
 | Identifier filtering     | :x:                    | :x:                    | CAN 2.0 and CAN FD |
 | Operation modes: | | | |
 | - Monitor mode enable/disable (MON)        | :heavy_check_mark:* | :heavy_check_mark:* | disabled by default |
@@ -68,7 +68,7 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | - Utilities       | :heavy_check_mark: | :heavy_check_mark: | CLI utilities `can_moni` and `can_test`|
 | - Examples        | :heavy_check_mark: | :heavy_check_mark: | C, C++, Swift, Python |
 
-*) Depends on the device hardware or firmware.
+*) _Depends on the device hardware or firmware_.
 
 
 #### Available Properties
