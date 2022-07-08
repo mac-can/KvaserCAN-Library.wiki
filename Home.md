@@ -1,9 +1,9 @@
-### macOS&reg; User-Space Driver for USB CAN Interfaces from Kvaser
+### macOS<sup>&reg;</sup> User-Space Driver and SDK for USB CAN Interfaces from Kvaser
 
 _Copyright &copy; 2020-2022  Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
 _All rights reserved._
 
-# Running CAN and CAN FD on Mac&reg;
+# Running CAN and CAN FD on Mac<sup>&reg;</sup>
 
 The Swedish company Kvaser AB supplies advanced CAN solutions to engineers designing and deploying systems for manifold areas of applications.
 They offer a wide range of CAN hardware and CAN software, mainly for applications under Windows but also under Linux.
