@@ -30,20 +30,20 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | 11-bit identifier (STD)  | :heavy_check_mark: | :heavy_check_mark: | CAN 2.0 and CAN FD |
 | 29-bit identifier (XTD)  | :heavy_check_mark: | :heavy_check_mark: | CAN 2.0 and CAN FD |
 | Remote frames (RTR)      | :heavy_check_mark: | :heavy_check_mark: | CAN 2.0 only |
-| Error frames (ERR)       | :heavy_check_mark:[^1] | :heavy_check_mark:[^1] | CAN 2.0 and CAN FD |
-| Error indicator (ESI)    | :x:                    | :heavy_check_mark:[^1] | CAN FD only |
-| Bit-rate switching (BRS) | :x:                    | :heavy_check_mark:[^1] | CAN FD only |
-| Silent operation (MON)   | :heavy_check_mark:[^1] | :heavy_check_mark:[^1] | CAN 2.0 and CAN FD |
+| Error frames (ERR)       | :heavy_check_mark:* | :heavy_check_mark:* | CAN 2.0 and CAN FD |
+| Error indicator (ESI)    | :x:                    | :heavy_check_mark:* | CAN FD only |
+| Bit-rate switching (BRS) | :x:                    | :heavy_check_mark:* | CAN FD only |
+| Silent operation (MON)   | :heavy_check_mark:* | :heavy_check_mark:[* | CAN 2.0 and CAN FD |
 | Identifier filtering     | :x:                    | :x:                    | CAN 2.0 and CAN FD |
 | Operation modes: | | | |
-| - Monitor mode enable/disable (MON)        | :heavy_check_mark:[^1] | :heavy_check_mark:[^1] | disabled by default |
-| - Error frames enable/disable (ERR)        | :heavy_check_mark:[^1] | :heavy_check_mark:[^1] | disabled by default |
+| - Monitor mode enable/disable (MON)        | :heavy_check_mark:* | :heavy_check_mark:* | disabled by default |
+| - Error frames enable/disable (ERR)        | :heavy_check_mark:* | :heavy_check_mark:* | disabled by default |
 | - Remote frames disable/enable (NRTR)      | :heavy_check_mark: | :heavy_check_mark: | enabled by default |
 | - Extended frames disable/enable (NXTD)    | :heavy_check_mark: | :heavy_check_mark: | enabled by default |
 | - Shared access enable/disable (SHRD)      | :x: | :x: | _not supported_ |
 | - Non-ISO CAN FD enable/disable (NISO)     | :x: | :x: | _not supported_ |
-| - Bit-rate switching enable/disable (BRSE) | :x: | :heavy_check_mark:[^1] | disabled by default |
-| - CAN FD operation enable/disable (FDOE)   | :x: | :heavy_check_mark:[^1] | disabled by default |
+| - Bit-rate switching enable/disable (BRSE) | :x: | :heavy_check_mark:* | disabled by default |
+| - CAN FD operation enable/disable (FDOE)   | :x: | :heavy_check_mark:* | disabled by default |
 | Bit-rate settings: | | | |
 | - Pre-defined bit-timing indexes | :heavy_check_mark: | :heavy_check_mark: | acc. CiA CANopen specification |
 | - BTR register values            | :heavy_check_mark: | :heavy_check_mark: | register fields:<br/>- `freq` (clock frequency in [Hz])<br/>- `brp` (bit-rate prescaler)<br/>- `tseg1` (time segment 1)<br/>- `tseg2` (time segment 2)<br/>- `sjw` (synchronization jump width)<br/>- `sam` (number of samples) |
@@ -68,7 +68,7 @@ Note: _This project does not aim to implement Kvaser´s CANlib API on macOS._
 | - Utilities       | :heavy_check_mark: | :heavy_check_mark: | CLI utilities `can_moni` and `can_test`|
 | - Examples        | :heavy_check_mark: | :heavy_check_mark: | C, C++, Swift, Python |
 
-[^1]: Depends on the device hardware or firmware.
+*) Depends on the device hardware or firmware.
 
 
 #### Available Properties
