@@ -1,6 +1,6 @@
 ### macOS<sup>&reg;</sup> User-Space Driver and SDK for USB CAN Interfaces from Kvaser
 
-_Copyright &copy; 2020-2022  Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
+_Copyright &copy; 2017-2025 Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
 _All rights reserved._
 
 # Running CAN and CAN FD on Mac<sup>&reg;</sup>
@@ -139,12 +139,13 @@ For a list of known bugs and caveats see tab [Issues]({{page.issues}}) in the Gi
 
 ### Dual-License
 
-This work is dual-licensed under the terms of the BSD 2-Clause "Simplified" License and under the terms of the GNU General Public License v3.0 (or any later version).
-You can choose between one of them if you use this work in whole or in part.
+Except where otherwise noted, this work is dual-licensed under the terms of the BSD 2-Clause "Simplified" License
+and under the terms of the GNU General Public License v2.0 (or any later version).
+You can choose between one of them if you use these portions of this work in whole or in part.
 
 ### Trademarks
 
-Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. \
+Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. \
 Windows is a registered trademark of Microsoft Corporation in the United States and/or other countries. \
 Linux is a registered trademark of Linus Torvalds. \
 All other company, product and service names mentioned herein are trademarks, registered trademarks or service marks of their respective owners.
@@ -155,5 +156,5 @@ _If you connect your CAN device to a real CAN network when using this library, y
 
 ### Contact
 
-E-Mail: mailto://info@mac.can.com \
+E-Mail: mailto://info@mac-can.com \
 Internet: https://www.mac-can.net
